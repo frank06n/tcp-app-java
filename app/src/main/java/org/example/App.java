@@ -3,12 +3,19 @@
  */
 package org.example;
 
-public class App {
-    public String getGreeting() {
-        return "Hello World!";
-    }
+import java.util.Scanner;
 
-    public static void main(String[] args) {
-        System.out.println(new App().getGreeting());
+public class App {
+  public static void main(String[] args) {
+    System.out.println("Server (0) or Client (1): ");
+    Scanner sc = new Scanner(System.in);
+    int input = sc.nextInt();
+    sc.nextLine();
+
+    if (input == 0) {
+      new Server(5000);
+    } else {
+      new Client("127.0.0.1", 5000, sc);
     }
+  }
 }
