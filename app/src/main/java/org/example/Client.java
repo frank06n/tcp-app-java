@@ -4,13 +4,6 @@ import java.util.Scanner;
 import java.io.*;
 import java.net.*;
 
-final class SendType {
-  public static final char NAME = 'n';
-  public static final char MESSAGE = 'm';
-  public static final char COMMAND = 'c';
-  public static final char QUIT = 'q';
-}
-
 public class Client {
   private static final String QUIT_MSG = "/quit";
   
@@ -41,7 +34,7 @@ public class Client {
   }
 
   private void acceptName() {
-    System.out.println("[] Enter name: ");
+    System.out.print("[] Enter name: ");
     name = sc.nextLine();
     // can add validation in future
   }
@@ -68,7 +61,7 @@ public class Client {
   }
 
   private String acceptMessage() {
-    System.out.println("> ");
+    System.out.print("> ");
     return sc.nextLine();
     // can add validation in future
   }
@@ -113,7 +106,7 @@ public class Client {
 
   private void disconnect() {
     try {
-      sc.close();
+      in.close();
       out.close();
       s.close();
     } catch (IOException i) {
